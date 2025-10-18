@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Galeria de Gatos — The Cat API</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  </head>
+  <body class="bg-dark text-light">
+    <div class="container py-4">
+      <h1 class="mb-4">Galeria de Gatos — The Cat API</h1>
+
+      
+      <section class="mb-5">
+        <h2> Imagem aleatória</h2>
+        <button class="btn btn-primary mb-3" onclick="carregarAleatoria()">Carregar imagem</button>
+        <div id="aleatoria" class="row"></div>
+      </section>
+
+     
+      <section class="mb-5">
+        <h2> 10 imagens aleatórias</h2>
+        <button class="btn btn-success mb-3" onclick="carregarDez()">Carregar 10 imagens</button>
+        <div id="dez" class="row"></div>
+      </section>
+
+      
+      <section class="mb-5">
+        <h2> 10 imagens da raça Bengal</h2>
+        <button class="btn btn-warning mb-3" onclick="carregarBengal()">Carregar Bengal</button>
+        <div id="bengal" class="row"></div>
+      </section>
+
+      <footer class="text-center mt-5">
+        Henrique Felippe Mascarello — Fundamentos ao Desenvolvimento Web (Sistemas de Informação)
+      </footer>
+    </div>
+
+    <script>
+     
+      async function carregarAleatoria() {
+        const url = "https://api.thecatapi.com/v1/images/search";
+        try {
+          const res = await fetch(url);
+          const dados = await res.json();
+          const container = document.getElementById("aleatoria");
+          container.innerHTML = `
+            <div class="col-md-6">
+              <div class="card bg-secondary">
+                <img src="${dados[0].url}" class="card-img-top" alt="Gato aleatório">
+              </div>
+            </div>
+          `;
+        } catch {
+          alert("Erro ao carregar imagem.");
+        }
+      }
+
+     
+      async function carregarDez() {
+        const url = "https://api.thecatapi.com/v1/images/search?limit=10";
+        try {
+          const res = await fetch(url);
+          const dados = await res.json();
+          const container = document.getElementById("dez");
+          container.innerHTML = "";
+          dados.forEach(gato => {
+            container.innerHTML += `
+              <div class="col-md-4 mb-3">
+                <div class="card bg-secondary">
+                  <img src="${gato.url}" class="card-img-top" alt="Gato aleatório">
+                </div>
+              </div>
+            `;
+          });
+        } catch {
+          alert("Erro ao carregar imagens.");
+        }
+      }
+
+      
+      async function carregarBengal() {
+        const API_KEY = "SUA_API_KEY"; 
+        const url = `https://api.thecatapi.com/v1/images/search?limit=10&breed_ids=beng&api_key=${API_KEY}`;
+        try {
+          const res = await fetch(url);
+          const dados = await res.json();
+          const container = document.getElementById("bengal");
+          container.innerHTML = "";
+          dados.forEach(gato => {
+            container.innerHTML += `
+              <div class="col-md-4 mb-3">
+                <div class="card bg-secondary">
+                  <img src="${gato.url}" class="card-img-top" alt="Gato Bengal">
+                </div>
+              </div>
+            `;
+          });
+        } catch {
+          alert("Erro ao carregar imagens Bengal.");
+        }
+      }
+    </script>
+  </body>
+</html>
